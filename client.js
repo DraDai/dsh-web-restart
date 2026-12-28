@@ -11,12 +11,12 @@ window.__ModuleLoader__.load({
     const RESTART_TIMEOUT_MS = 90_000
     const dictionaries = {
       zh: {
-        menuLabel: '重启 DSH Web',
+        menuLabel: '重启',
         restarting: '正在重启 DSH Web…',
         restartFailed: '重启失败，请稍后重试',
       },
       en: {
-        menuLabel: 'Restart DSH Web',
+        menuLabel: 'Restart',
         restarting: 'Restarting DSH Web…',
         restartFailed: 'Restart failed. Please try again.',
       },

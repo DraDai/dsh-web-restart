@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Restart DSH Web",
-    "description": "Adds a Restart DSH Web item to the account menu between Feedback and Sign out. Clicking it restarts the DSH Web host and reloads the page once the new process is ready."
+    "description": "Adds a Restart item to the account menu between Feedback and Sign out. Clicking it restarts the DSH Web host and reloads the page once the new process is ready."
   }
 }

@@ -1,6 +1,6 @@
 # dsh-web-restart
 
-A DSH Web plugin that adds a **Restart DSH Web** item to the account menu, between **Feedback** and **Sign out**. Clicking it restarts the DSH Web host and reloads the page when the new process is ready.
+A DSH Web plugin that adds a **Restart** item to the account menu, between **Feedback** and **Sign out**. Clicking it restarts the DSH Web host and reloads the page when the new process is ready.
 
 ## Install
 
@@ -33,7 +33,7 @@ Requirements: DSH `^0.3.0-rc.2` (tested with `0.3.0-rc.2`). The restart endpoint
 
 ## 中文说明
 
-在账号菜单的「意见反馈」和「退出登录」之间增加「重启 DSH Web」。点击后重启 DSH Web 宿主，新进程就绪后页面自动刷新。
+在账号菜单的「意见反馈」和「退出登录」之间增加「重启」。点击后重启 DSH Web 宿主，新进程就绪后页面自动刷新。
 
 ## License
 
