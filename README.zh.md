@@ -4,14 +4,14 @@
 
 一个 DSH Web 插件，在账号菜单的「意见反馈」和「退出登录」（未登录时为「登录」）之间增加「重启」菜单项。点击后重启 DSH Web 宿主进程，新进程就绪后自动刷新页面。
 
-[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%2B-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20%7C%200.4.0--rc.1-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
 ## 兼容性
 
 | 项目 | 值 |
 |---|---|
-| DSH（`engines.dsh`） | `^0.3.0-rc.2` |
-| 已验证 DSH | `0.3.0-rc.2` |
+| DSH（`engines.dsh`） | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1` |
+| 已验证 DSH | `0.3.0-rc.2`、`0.3.0-rc.5`、`0.4.0-rc.1` |
 | Node.js | 24 |
 
 ## 安装
@@ -32,7 +32,7 @@ dsh plugin --profile web add /path/to/dsh-web-restart
 
 ## 行为
 
-- 客户端在本地化的「意见反馈」和「登录 / 退出登录」之间增加一行 `menuitem`。DSH 0.3.0-rc.2 没有账号菜单单项插槽，因此插件附加到现有菜单 DOM，而不是替换内置账号菜单。
+- 客户端在本地化的「意见反馈」和「登录 / 退出登录」之间增加一行 `menuitem`。DSH 没有账号菜单单项插槽，因此插件附加到现有菜单 DOM，而不是替换内置账号菜单。
 - 重启接口要求 owner Peer 和同源的 `application/json` POST。
 - 在 systemd 用户会话中（存在 `INVOCATION_ID`），宿主按 `/proc/self/cgroup` 识别的单元（例如 `dsh-web.service`）执行 `systemctl --user --no-block restart <unit>`。
 - 否则宿主启动一个分离的 Node helper，等待当前进程退出，再以相同的参数、环境变量和工作目录重新执行原命令。

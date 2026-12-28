@@ -34,7 +34,7 @@
     "prepublishOnly": "npm test"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.1"
   },
   "repository": {
     "type": "git",

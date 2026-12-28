@@ -4,14 +4,14 @@ English | [中文](README.zh.md)
 
 A DSH Web plugin that adds a **Restart** item to the account menu between **Feedback** and **Sign out** (or **Sign in** when signed out). Selecting it restarts the DSH Web host process and reloads the page once the new process is ready.
 
-[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%2B-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20%7C%200.4.0--rc.1-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
 ## Compatibility
 
 | Item | Value |
 |---|---|
-| DSH (`engines.dsh`) | `^0.3.0-rc.2` |
-| Verified DSH | `0.3.0-rc.2` |
+| DSH (`engines.dsh`) | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1` |
+| Verified DSH | `0.3.0-rc.2`, `0.3.0-rc.5`, `0.4.0-rc.1` |
 | Node.js | 24 |
 
 ## Installation
@@ -32,7 +32,7 @@ Restart DSH Web after installing, or apply the plugin through Plugin Manager. Th
 
 ## Behavior
 
-- The client adds one `menuitem` row between the localized Feedback and Sign in / Sign out rows. DSH 0.3.0-rc.2 exposes no per-item slot for the account menu, so the plugin attaches to the existing menu DOM instead of replacing the built-in account menu.
+- The client adds one `menuitem` row between the localized Feedback and Sign in / Sign out rows. DSH exposes no per-item slot for the account menu, so the plugin attaches to the existing menu DOM instead of replacing the built-in account menu.
 - The restart endpoint requires an owner peer and a same-origin `application/json` POST.
 - In a systemd user session (`INVOCATION_ID` present), the host runs `systemctl --user --no-block restart <unit>` for the unit named by `/proc/self/cgroup` (for example `dsh-web.service`).
 - Otherwise the host starts a detached Node helper that waits for the current process to exit and re-executes the original command with the same arguments, environment and working directory.
