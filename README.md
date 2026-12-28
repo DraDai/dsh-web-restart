@@ -1,39 +1,66 @@
 # dsh-web-restart
 
-A DSH Web plugin that adds a **Restart** item to the account menu, between **Feedback** and **Sign out**. Clicking it restarts the DSH Web host and reloads the page when the new process is ready.
+English | [中文](README.zh.md)
 
-## Install
+A DSH Web plugin that adds a **Restart** item to the account menu between **Feedback** and **Sign out** (or **Sign in** when signed out). Selecting it restarts the DSH Web host process and reloads the page once the new process is ready.
+
+## Installation
+
+Install the package into the `web` profile:
 
 ```sh
 dsh plugin --profile web add github:DraDai/dsh-web-restart
-# or from a local checkout:
+```
+
+For a local checkout:
+
+```sh
 dsh plugin --profile web add /path/to/dsh-web-restart
 ```
 
-Restart DSH Web after installing. The menu item appears the next time the account menu opens.
+Restart DSH Web after installing, or apply the plugin through Plugin Manager. The account menu shows the item the next time it opens.
 
-## How it restarts
+## Behavior
 
-- When DSH Web runs as a systemd user service (as on the development host), the plugin runs `systemctl --user --no-block restart <unit>` using the unit named by `/proc/self/cgroup` (for example `dsh-web.service`).
-- Otherwise the plugin re-executes the current DSH command (`node <argv...>`) with a detached helper that waits for the old process to exit, then starts the new process with the same arguments, environment and working directory.
-- The browser polls the plugin's status endpoint and reloads once the host reports a new process id (`bootId`).
+- The client adds one `menuitem` row between the localized Feedback and Sign in / Sign out rows. DSH 0.3.0-rc.2 exposes no per-item slot for the account menu, so the plugin attaches to the existing menu DOM instead of replacing the built-in account menu.
+- The restart endpoint requires an owner peer and a same-origin `application/json` POST.
+- In a systemd user session (`INVOCATION_ID` present), the host runs `systemctl --user --no-block restart <unit>` for the unit named by `/proc/self/cgroup` (for example `dsh-web.service`).
+- Otherwise the host starts a detached Node helper that waits for the current process to exit and re-executes the original command with the same arguments, environment and working directory.
+- The page shows `正在重启 DSH Web…` / `Restarting DSH Web…`, polls the status endpoint until `bootId` changes, and reloads. If the host does not return within 90 seconds, the page reports the failure.
 
-Requirements: DSH `^0.3.0-rc.2` (tested with `0.3.0-rc.2`). The restart endpoint is owner-only and same-origin authenticated.
+## HTTP routes
 
-## Environment overrides
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/dsh-web-restart/status` | Returns `{ ok, bootId, pid, startedAt }` for the current host process. |
+| `POST` | `/api/dsh-web-restart/restart` | Schedules the restart and returns `{ ok, bootId, mode }`. Requires `content-type: application/json`. |
 
-- `DSH_WEB_RESTART_MODE=self|systemd` — force a restart mode when auto-detection is not suitable.
-- `DSH_WEB_RESTART_SERVICE=<unit>.service` — override the systemd user unit name.
+Both routes require an owner peer and are registered with `auth: required`.
 
-## Limitations
+## Environment variables
 
-- The plugin injects its row into the existing account menu popup because that menu has no per-item extension slot in DSH 0.3.0-rc.2. If the account menu structure changes in a future DSH release, the item may stop appearing; update the plugin.
-- If DSH Web runs under an external supervisor that already restarts the process, the self mode may race with that supervisor; use the systemd mode (or avoid a second supervisor) in that setup.
-- Restarting DSH Web interrupts running sessions and tasks, just like restarting the service manually.
+| Variable | Purpose |
+|---|---|
+| `DSH_WEB_RESTART_MODE` | Force `self` or `systemd` when automatic detection is unsuitable. |
+| `DSH_WEB_RESTART_SERVICE` | Override the systemd user unit name (for example `dsh-web.service`). |
 
-## 中文说明
+## Requirements and limitations
 
-在账号菜单的「意见反馈」和「退出登录」之间增加「重启」。点击后重启 DSH Web 宿主，新进程就绪后页面自动刷新。
+- DSH `^0.3.0-rc.2` (verified with `0.3.0-rc.2` on Node.js 24).
+- Restarting interrupts running sessions and tasks, just like restarting the service by hand.
+- The account-menu item is attached to the existing menu DOM. If a future DSH release changes that menu's structure, update the plugin.
+- In self mode, avoid running DSH Web under a second supervisor that also restarts it; the two restarts can race.
+- The browser session survives the restart; a fresh profile without an account shows the sign-in notice again after the reload.
+
+## Development
+
+Run the `node:test` suite:
+
+```sh
+npm test
+```
+
+The plugin has no build step and no runtime npm dependencies. Files: `index.js` (host routes), `restart.js` (restart planning and helper), `client.js` (menu item and reload polling), `locale/` (plugin metadata), `icon.svg`.
 
 ## License
 
