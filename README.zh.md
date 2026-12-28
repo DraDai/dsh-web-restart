@@ -1,4 +1,4 @@
-# dsh-web-restart
+# `@dradai/dsh-web-restart`
 
 [English](README.md) | 中文
 
@@ -6,7 +6,13 @@
 
 ## 安装
 
-把插件安装进 `web` profile：
+从 npm 把插件安装进 `web` profile：
+
+```sh
+dsh plugin --profile web add @dradai/dsh-web-restart
+```
+
+从 GitHub 安装：
 
 ```sh
 dsh plugin --profile web add github:DraDai/dsh-web-restart

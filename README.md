@@ -1,4 +1,4 @@
-# dsh-web-restart
+# `@dradai/dsh-web-restart`
 
 English | [中文](README.zh.md)
 
@@ -6,7 +6,13 @@ A DSH Web plugin that adds a **Restart** item to the account menu between **Feed
 
 ## Installation
 
-Install the package into the `web` profile:
+Install the package from npm into the `web` profile:
+
+```sh
+dsh plugin --profile web add @dradai/dsh-web-restart
+```
+
+From GitHub:
 
 ```sh
 dsh plugin --profile web add github:DraDai/dsh-web-restart

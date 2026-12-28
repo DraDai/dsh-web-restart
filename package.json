@@ -1,8 +1,16 @@
 {
-  "name": "dsh-web-restart",
+  "name": "@dradai/dsh-web-restart",
   "version": "0.1.0",
   "description": "Restart DSH Web from the account menu.",
   "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "restart"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -22,7 +30,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test"
   },
   "engines": {
     "dsh": "^0.3.0-rc.2"

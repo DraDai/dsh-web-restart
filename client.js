@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-web-restart',
+  id: '@dradai/dsh-web-restart',
   factory() {
     const NS = 'dsh-web-restart'
     const STATUS_PATH = '/api/dsh-web-restart/status'
