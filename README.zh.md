@@ -4,15 +4,19 @@
 
 一个 DSH Web 插件，在账号菜单的「意见反馈」和「退出登录」（未登录时为「登录」）之间增加「重启」菜单项。点击后重启 DSH Web 宿主进程，新进程就绪后自动刷新页面。
 
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%2B-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+
+## 兼容性
+
+| 项目 | 值 |
+|---|---|
+| DSH（`engines.dsh`） | `^0.3.0-rc.2` |
+| 已验证 DSH | `0.3.0-rc.2` |
+| Node.js | 24 |
+
 ## 安装
 
-从 npm 把插件安装进 `web` profile：
-
-```sh
-dsh plugin --profile web add @dradai/dsh-web-restart
-```
-
-从 GitHub 安装：
+从 GitHub 安装进 `web` profile：
 
 ```sh
 dsh plugin --profile web add github:DraDai/dsh-web-restart
@@ -52,7 +56,6 @@ dsh plugin --profile web add /path/to/dsh-web-restart
 
 ## 要求与限制
 
-- 需要 DSH `^0.3.0-rc.2`（在 Node.js 24 上用 `0.3.0-rc.2` 验证）。
 - 重启会中断正在运行的会话和任务，与手动重启服务相同。
 - 菜单项附加在现有账号菜单 DOM 上；未来 DSH 版本若调整菜单结构，需要更新插件。
 - 自重拉模式不要同时套用另一个会自动重启 DSH Web 的 supervisor，否则可能发生重启竞争。

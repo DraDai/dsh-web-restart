@@ -4,15 +4,19 @@ English | [中文](README.zh.md)
 
 A DSH Web plugin that adds a **Restart** item to the account menu between **Feedback** and **Sign out** (or **Sign in** when signed out). Selecting it restarts the DSH Web host process and reloads the page once the new process is ready.
 
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%2B-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+
+## Compatibility
+
+| Item | Value |
+|---|---|
+| DSH (`engines.dsh`) | `^0.3.0-rc.2` |
+| Verified DSH | `0.3.0-rc.2` |
+| Node.js | 24 |
+
 ## Installation
 
-Install the package from npm into the `web` profile:
-
-```sh
-dsh plugin --profile web add @dradai/dsh-web-restart
-```
-
-From GitHub:
+Install from GitHub into the `web` profile:
 
 ```sh
 dsh plugin --profile web add github:DraDai/dsh-web-restart
@@ -52,7 +56,6 @@ Both routes require an owner peer and are registered with `auth: required`.
 
 ## Requirements and limitations
 
-- DSH `^0.3.0-rc.2` (verified with `0.3.0-rc.2` on Node.js 24).
 - Restarting interrupts running sessions and tasks, just like restarting the service by hand.
 - The account-menu item is attached to the existing menu DOM. If a future DSH release changes that menu's structure, update the plugin.
 - In self mode, avoid running DSH Web under a second supervisor that also restarts it; the two restarts can race.
