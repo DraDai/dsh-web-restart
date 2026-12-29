@@ -4,14 +4,14 @@
 
 一个 DSH Web 插件，在账号菜单的「意见反馈」和「退出登录」（未登录时为「登录」）之间增加「重启」菜单项。点击后重启 DSH Web 宿主进程，新进程就绪后自动刷新页面。
 
-[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20%7C%200.4.0--rc.1-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20%7C%200.4.0--rc.1%20%7C%200.4.1--alpha.1-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
 ## 兼容性
 
 | 项目 | 值 |
 |---|---|
-| DSH（`engines.dsh`） | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1` |
-| 已验证 DSH | `0.3.0-rc.2`、`0.3.0-rc.5`、`0.4.0-rc.1` |
+| DSH（`engines.dsh`） | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1 \|\| ^0.4.1-alpha.1` |
+| 已验证 DSH | `0.3.0-rc.2`、`0.3.0-rc.5`、`0.4.0-rc.1`、`0.4.0-rc.2`、`0.4.1-alpha.1` |
 | Node.js | 24 |
 
 ## 安装
